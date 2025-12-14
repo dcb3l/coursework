@@ -2,6 +2,7 @@ package org.example.processor;
 
 import java.io.File;
 import java.util.function.BiConsumer;
+
 import org.example.converter.ShortcutCreator;
 
 public class ShortcutProcessor implements FileProcessor {
@@ -26,7 +27,15 @@ public class ShortcutProcessor implements FileProcessor {
   }
 
   private void createShortcut(String targetPath, String shortcutName) throws Exception {
-    String desktopPath = System.getProperty("user.home") + "/OneDrive/Desktop/" + shortcutName + ".lnk";
+    String userHome = System.getProperty("user.home");
+    String oneDriveDesktop = userHome + "/OneDrive/Desktop/";
+    String classicDesktop = userHome + "/Desktop/";
+    String desktopPath;
+    if (new java.io.File(oneDriveDesktop).exists()) {
+      desktopPath = oneDriveDesktop + shortcutName + ".lnk";
+    } else {
+      desktopPath = classicDesktop + shortcutName + ".lnk";
+    }
     ShortcutCreator.createShortcut(targetPath, desktopPath, "Shortcut for " + shortcutName);
     System.out.println("Ярлик створено: " + desktopPath);
   }
